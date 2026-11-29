@@ -1,0 +1,7 @@
+prefix_rule(pattern = ["git", "commit"], decision = "allow")
+
+prefix_rule(
+    pattern = ["agent-browser"],
+    decision = "allow",
+    justification = "Allow browser automation for Next.js runtime verification",
+)

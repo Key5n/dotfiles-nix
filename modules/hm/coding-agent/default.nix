@@ -25,6 +25,10 @@ in
     executable = true;
   };
   home.file.".codex/codex.svg".source = ./codex.svg;
+  home.file.".codex/rules/default.rules" = {
+    source = ./default.rules;
+    force = true;
+  };
 
   # Remove any existing Codex config, then recreate with hook settings.
   home.activation.installCodexConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
