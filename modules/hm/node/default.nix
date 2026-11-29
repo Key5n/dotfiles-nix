@@ -10,7 +10,7 @@ in
 {
   home.packages = with pkgs; [
     nodejs_24
-    corepack_24
+    pnpm
   ];
 
   programs.bash = lib.mkIf config.programs.bash.enable {
