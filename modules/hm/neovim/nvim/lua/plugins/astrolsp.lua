@@ -53,7 +53,7 @@ return {
       "yamlls", -- yaml language server
       ---- Backend
       "lua_ls", -- lua
-      "pyright", -- python
+      "ty", -- python
       "ruff", -- python (lint/format/code actions)
       "nil_ls", -- nix language server
       ---- Operation & Cloud Nativautoindente
@@ -67,20 +67,6 @@ return {
     -- client specific configuration can also go in `lsp/` in your configuration root (see `:h lsp-config`)
     config = {
       -- clangd = { capabilities = { offsetEncoding = "utf-8" } },
-      pyright = {
-        settings = {
-          pyright = {
-            -- Ruff handles import organization.
-            disableOrganizeImports = true,
-          },
-          python = {
-            analysis = {
-              -- Ignore all files for analysis to exclusively use Ruff for linting.
-              ignore = { "*" },
-            },
-          },
-        },
-      },
       ruff = {
         init_options = {
           settings = {
