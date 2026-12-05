@@ -14,6 +14,7 @@ in
       claude-code
       gemini-cli
       codex
+      agent-browser
     ]
     ++ lib.optional stdenv.hostPlatform.isLinux bubblewrap
     ++ lib.optional stdenv.hostPlatform.isDarwin terminal-notifier
