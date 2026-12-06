@@ -132,6 +132,19 @@ in
     formatting = treefmtEval.${pkgs.system}.config.build.check self;
   });
 
+  homeConfigurations.ubuntu =
+    let
+      system = "x86_64-linux";
+      userName = "cmt14098";
+    in
+    home-manager.lib.homeManagerConfiguration {
+      pkgs = nixpkgs.legacyPackages.${system};
+      extraSpecialArgs = genSpecialArgs system // {
+        user-name = userName;
+      };
+      modules = [ ./homes/ubuntu/default.nix ];
+    };
+
   nixosConfigurations = nixpkgs.lib.mapAttrs (
     _: host:
     mkNixosConfig {
