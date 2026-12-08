@@ -74,6 +74,13 @@
     ];
   };
 
+  users.users.cmt14098 = {
+    isNormalUser = true;
+    home = "/home/cmt14098";
+  };
+
+  home-manager.users.cmt14098 = import ../../homes/cmt14098/default.nix;
+
   programs.nix-ld.enable = true;
 
   # programs.firefox.enable = true;

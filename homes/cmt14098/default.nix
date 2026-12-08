@@ -1,23 +1,12 @@
 {
   pkgs,
-  user-name,
   ...
 }:
 {
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
-  home.username = user-name;
-  home.homeDirectory = "/home/${user-name}";
-
-  nix.package = pkgs.nix;
-  nix.settings = {
-    store = "local";
-    sandbox = false;
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-  };
+  home.username = "cmt14098";
+  home.homeDirectory = "/home/cmt14098";
 
   # This value determines the Home Manager release that your configuration is
   # compatible with. This helps avoid breakage when a new Home Manager release

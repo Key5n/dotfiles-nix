@@ -132,18 +132,25 @@ in
     formatting = treefmtEval.${pkgs.system}.config.build.check self;
   });
 
-  homeConfigurations.ubuntu =
-    let
-      system = "x86_64-linux";
-      userName = "cmt14098";
-    in
-    home-manager.lib.homeManagerConfiguration {
-      pkgs = nixpkgs.legacyPackages.${system};
-      extraSpecialArgs = genSpecialArgs system // {
-        user-name = userName;
-      };
-      modules = [ ./homes/ubuntu/default.nix ];
-    };
+  homeConfigurations.cmt14098 = home-manager.lib.homeManagerConfiguration {
+    pkgs = nixpkgs.legacyPackages.x86_64-linux;
+    modules = [
+      ./homes/cmt14098/default.nix
+      (
+        { config, ... }:
+        let
+          dataDir = "${config.home.homeDirectory}/nix-custom";
+        in
+        {
+          xdg.configFile."nix/nix.conf".text = ''
+            store = local?store=${dataDir}/store&state=${dataDir}/state&log=${dataDir}/log
+            sandbox = false
+            experimental-features = nix-command flakes
+          '';
+        }
+      )
+    ];
+  };
 
   nixosConfigurations = nixpkgs.lib.mapAttrs (
     _: host:
