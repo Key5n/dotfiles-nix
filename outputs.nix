@@ -1,9 +1,11 @@
 {
   self,
   nixpkgs,
+  nixpkgs-cmt14098,
   nixpkgs-unstable,
   nix-darwin,
   home-manager,
+  home-manager-cmt14098,
   systems,
   treefmt-nix,
   ...
@@ -132,8 +134,8 @@ in
     formatting = treefmtEval.${pkgs.system}.config.build.check self;
   });
 
-  homeConfigurations.cmt14098 = home-manager.lib.homeManagerConfiguration {
-    pkgs = nixpkgs.legacyPackages.x86_64-linux.extend (
+  homeConfigurations.cmt14098 = home-manager-cmt14098.lib.homeManagerConfiguration {
+    pkgs = nixpkgs-cmt14098.legacyPackages.x86_64-linux.extend (
       _final: prev: {
         tzdata = prev.tzdata.overrideAttrs (old: {
           # Run the 2026f now.ck test as of the release date.
