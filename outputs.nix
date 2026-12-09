@@ -135,16 +135,7 @@ in
   });
 
   homeConfigurations.cmt14098 = home-manager-cmt14098.lib.homeManagerConfiguration {
-    pkgs = nixpkgs-cmt14098.legacyPackages.x86_64-linux.extend (
-      _final: prev: {
-        tzdata = prev.tzdata.overrideAttrs (old: {
-          # Run the 2026f now.ck test as of the release date.
-          makeFlags =
-            (old.makeFlags or [ ])
-            ++ nixpkgs.lib.optional (old.version == "2026f") "CHECK_NOW_TIMESTAMP=1793168209";
-        });
-      }
-    );
+    pkgs = nixpkgs-cmt14098.legacyPackages.x86_64-linux;
     modules = [
       ./homes/cmt14098/default.nix
       (

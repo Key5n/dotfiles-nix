@@ -251,14 +251,14 @@
       "locked": {
         "lastModified": 1796288735,
         "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
-        "owner": "nixos",
+        "owner": "Key5n",
         "repo": "nixpkgs",
         "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
         "type": "github"
       },
       "original": {
-        "owner": "nixos",
-        "ref": "nixos-26.11",
+        "owner": "Key5n",
+        "ref": "nixos-26.11-builder",
         "repo": "nixpkgs",
         "type": "github"
       }

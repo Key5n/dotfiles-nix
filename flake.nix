@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-cmt14098.url = "github:nixos/nixpkgs/nixos-26.11";
+    nixpkgs-cmt14098.url = "github:Key5n/nixpkgs/nixos-26.11-builder";
 
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
 
