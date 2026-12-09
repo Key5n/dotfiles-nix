@@ -138,19 +138,6 @@ in
     pkgs = nixpkgs-cmt14098.legacyPackages.x86_64-linux;
     modules = [
       ./homes/cmt14098/default.nix
-      (
-        { config, ... }:
-        let
-          dataDir = "${config.home.homeDirectory}/nix-custom";
-        in
-        {
-          xdg.configFile."nix/nix.conf".text = ''
-            store = local?store=${dataDir}/store&state=${dataDir}/state&log=${dataDir}/log
-            sandbox = false
-            experimental-features = nix-command flakes
-          '';
-        }
-      )
     ];
   };
 
