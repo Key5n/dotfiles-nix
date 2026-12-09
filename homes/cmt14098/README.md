@@ -55,8 +55,7 @@ sandbox = true
 sandbox-fallback = false
 experimental-features = nix-command flakes"
 
-  generation=$(nix build --out-link "$data_dir/ubuntu-generation" \
-    --print-out-paths .#homeConfigurations.cmt14098.activationPackage)
+  generation=$(nix build --out-link "$data_dir/ubuntu-generation" --print-out-paths .#homeConfigurations.cmt14098.activationPackage)
   cache_dir=$(mktemp -d "$data_dir/ubuntu-cache.XXXXXXXX")
   nix copy --to "file://$cache_dir?store=$store_dir" "$generation"
 
