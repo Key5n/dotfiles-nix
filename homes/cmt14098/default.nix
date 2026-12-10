@@ -26,7 +26,11 @@
     ../../modules/hm/neovim
   ];
 
-  home.packages = [ pkgs.hello ];
+  home.packages = [
+    pkgs.hello
+    pkgs.just
+  ];
+
   home.backupFileExtension = "backup";
 
   home.sessionPath = [ "${config.home.homeDirectory}/.nix-profile/bin" ];
