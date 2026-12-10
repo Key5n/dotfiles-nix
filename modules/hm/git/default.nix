@@ -77,7 +77,9 @@ in
       };
     };
 
-    xdg.configFile."git/alias.zsh".source = mkIf zsh_cfg.enable ./alias.zsh;
+    xdg.configFile."git/alias.zsh" = mkIf zsh_cfg.enable {
+      source = ./alias.zsh;
+    };
     programs.lazygit = {
       enable = true;
       settings = {
