@@ -27,6 +27,7 @@
     ../../modules/hm/zoxide
     ../../modules/hm/python
     ../../modules/hm/latex
+    ../../modules/hm/zellij
   ];
 
   home.packages = [
