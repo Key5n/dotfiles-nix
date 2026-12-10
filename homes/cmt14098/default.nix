@@ -20,9 +20,7 @@
   home.stateVersion = "26.11"; # Please read the comment before changing.
 
   imports = [
-    ../../modules/hm/coding-agent
     ../../modules/hm/git
-    ../../modules/hm/zsh
   ];
 
   nixpkgs.config.allowUnfreePredicate =
