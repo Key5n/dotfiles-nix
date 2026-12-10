@@ -26,18 +26,14 @@
 
   home.sessionPath = [ "${config.home.homeDirectory}/.nix-profile/bin" ];
 
-  # Home Manager can also manage your environment variables through
-  # 'home.sessionVariables'. If you don't want to manage your shell through Home
-  # Manager then you have to manually source 'hm-session-vars.sh' located at
-  # either
-  #
-  #  ~/.nix-profile/etc/profile.d/hm-session-vars.sh
-  #
-  # or
-  #
-  #  /etc/profiles/per-user/${config.home.username}/etc/profile.d/hm-session-vars.sh
-  #
-  home.sessionVariables = {
-    # EDITOR = "vim";
+  home.file.".profile" = {
+    force = true;
+    text = ''
+      . "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh"
+
+      if [ -x "$HOME/opt/nix-2.35.6/nix" ]; then
+        export PATH="$HOME/opt/nix-2.35.6:$PATH"
+      fi
+    '';
   };
 }
