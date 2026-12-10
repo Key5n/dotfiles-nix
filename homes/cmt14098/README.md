@@ -37,44 +37,27 @@ binary and the command names Home Manager uses during activation.
 ## 2. Build, push, and activate from nixos-lab
 
 Apply the lab account configuration with `just lab` as the lab administrator.
-Then run this from a checkout on `nixos-lab` as `cmt14098`. Replace
-`ubuntu-host` with the Ubuntu machine's SSH hostname. The lab pushes the
-closure as a file cache over SSH, then imports and activates it on Ubuntu
-using the user-owned store. Only import a cache you built and transferred
-yourself because this import skips Nix signature checks.
+On `nixos-lab`, add this entry to `~/.ssh/config` for the `cmt14098` account.
+Replace `192.0.2.10` with the Ubuntu machine's IP address or DNS name.
+
+```sshconfig
+Host ubuntu-host
+  HostName 192.0.2.10
+  User cmt14098
+```
+
+Check the alias with `ssh ubuntu-host`. Then run this from the checkout on
+`nixos-lab` as `cmt14098`.
 
 ```sh
-(
-  set -eu
-  ubuntu_host=cmt14098@ubuntu-host
-  data_dir="$HOME/nix-custom"
-  store_dir="$data_dir/store"
-  mkdir -p "$data_dir"
-
-  export NIX_CONFIG="store = local?store=$store_dir&state=$data_dir/state&log=$data_dir/log
-sandbox = true
-sandbox-fallback = false
-experimental-features = nix-command flakes"
-
-  generation=$(nix build --out-link "$data_dir/ubuntu-generation" --print-out-paths .#homeConfigurations.cmt14098.activationPackage)
-  cache_dir=$(mktemp -d "$data_dir/ubuntu-cache.XXXXXXXX")
-  nix copy --to "file://$cache_dir?store=$store_dir" "$generation"
-
-  ssh "$ubuntu_host" 'mkdir -p "$HOME/nix-custom"'
-  scp -r "$cache_dir" "$ubuntu_host:$data_dir/"
-  ssh "$ubuntu_host" sh -s -- "$generation" "$cache_dir" <<'EOF'
-set -eu
-data_dir="$HOME/nix-custom"
-export PATH="$HOME/opt/nix-2.35.6:$PATH"
-export NIX_CONFIG="store = local?store=$data_dir/store&state=$data_dir/state&log=$data_dir/log
-sandbox = false
-experimental-features = nix-command flakes"
-nix copy --from "file://$2?store=$data_dir/store" --no-check-sigs "$1"
-"$1/activate"
-EOF
-  printf 'You can delete the temporary cache on both machines at %s\n' "$cache_dir"
-)
+just ubuntu
 ```
+
+The recipe builds the generation, transfers its closure over SSH, and imports
+and activates it on Ubuntu using the user-owned store. Use
+`just ubuntu another-alias` to select a different SSH destination. Only import
+a cache you built and transferred yourself because this import skips Nix
+signature checks.
 
 For updates, repeat step 2. Apply the lab system configuration again only
 when its system or integrated home configuration changes.
