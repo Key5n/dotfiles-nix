@@ -25,7 +25,12 @@
     ../../modules/hm/zsh
   ];
 
-  nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "claude-code";
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      "claude-code"
+      "antigravity-cli"
+    ];
 
   home.packages = [ pkgs.hello ];
 

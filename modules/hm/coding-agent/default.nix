@@ -12,7 +12,7 @@ in
     with pkgs;
     [
       claude-code
-      gemini-cli
+      antigravity-cli
       codex
       agent-browser
     ]
