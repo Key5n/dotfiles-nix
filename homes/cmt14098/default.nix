@@ -45,6 +45,14 @@
       if [ -x "$HOME/opt/nix-2.35.6/nix" ]; then
         export PATH="$HOME/opt/nix-2.35.6:$PATH"
       fi
+
+      case $- in
+        *i*)
+          if [ -n "''${BASH_VERSION-}" ] && shopt -q login_shell && [ -z "''${BASH_EXECUTION_STRING-}" ]; then
+            exec ${lib.getExe config.programs.zsh.package} -l
+          fi
+          ;;
+      esac
     '';
   };
 
