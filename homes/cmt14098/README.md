@@ -28,6 +28,7 @@ binary and the command names Home Manager uses during activation.
     "$download" | sha256sum --check
   chmod +x "$download"
   mv "$download" "$nix_bin_dir/nix"
+  ln -sfn nix "$nix_bin_dir/nix-build"
   ln -sfn nix "$nix_bin_dir/nix-env"
   ln -sfn nix "$nix_bin_dir/nix-store"
 )
@@ -73,14 +74,6 @@ nix copy --from "file://$2?store=$data_dir/store" --no-check-sigs "$1"
 EOF
   printf 'You can delete the temporary cache on both machines at %s\n' "$cache_dir"
 )
-```
-
-Activation installs a user-level `nix.conf` that selects the custom store.
-Add this line to your shell startup file to use Nix and the installed
-programs interactively.
-
-```sh
-export PATH="$HOME/opt/nix-2.35.6:$HOME/.nix-profile/bin:$PATH"
 ```
 
 For updates, repeat step 2. Apply the lab system configuration again only
