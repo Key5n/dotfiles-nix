@@ -22,6 +22,7 @@
   imports = [
     ../../modules/hm/git
     ../../modules/hm/zsh
+    ../../modules/hm/starship
   ];
 
   nixpkgs.config.allowUnfreePredicate =
@@ -46,4 +47,6 @@
       fi
     '';
   };
+
+  programs.starship.settings = builtins.fromTOML (builtins.readFile ./starship.toml);
 }
