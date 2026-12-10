@@ -1,5 +1,5 @@
 {
-  pkgs-unstable,
+  pkgs,
   config,
   lib,
   ...
@@ -9,7 +9,7 @@ let
 in
 {
   home.packages =
-    with pkgs-unstable;
+    with pkgs;
     [
       claude-code
       gemini-cli

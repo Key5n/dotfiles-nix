@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -18,11 +19,15 @@
   # release notes.
   home.stateVersion = "26.11"; # Please read the comment before changing.
 
-  # The home.packages option allows you to install Nix packages into your
-  # environment.
-  home.packages = [
-    pkgs.hello
+  imports = [
+    ../../modules/hm/coding-agent
+    ../../modules/hm/git
+    ../../modules/hm/zsh
   ];
+
+  nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "claude-code";
+
+  home.packages = [ pkgs.hello ];
 
   home.sessionPath = [ "${config.home.homeDirectory}/.nix-profile/bin" ];
 
