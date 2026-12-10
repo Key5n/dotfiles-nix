@@ -38,7 +38,7 @@ ubuntu ubuntu_host="ubuntu-host":
   sandbox-fallback = false
   experimental-features = nix-command flakes"
 
-  generation=$(nix build --max-jobs 4 --cores 4 \
+  generation=$(nix build --max-jobs 8 --cores 4 \
     --out-link "$data_dir/ubuntu-generation" --print-out-paths \
     .#homeConfigurations.cmt14098.activationPackage)
   cache_dir=$(mktemp -d "$data_dir/ubuntu-cache.XXXXXXXX")
