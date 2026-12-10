@@ -249,11 +249,11 @@
     },
     "nixpkgs-cmt14098": {
       "locked": {
-        "lastModified": 1796802613,
-        "narHash": "sha256-DPSTXPOmJsKOhYIhgp6yYndw6PC5k2W30ofUzFKPNfo=",
+        "lastModified": 1796877632,
+        "narHash": "sha256-m0i6KqEI4jy3WsxCS1SCjMaWs8aJ9BkFFQXrtDLPOaY=",
         "owner": "Key5n",
         "repo": "nixpkgs",
-        "rev": "1d08ccd349e984e5090ee0c8a185a669cd0f5812",
+        "rev": "12e124a1c7f51b9716fb1a0521a969777bd612a7",
         "type": "github"
       },
       "original": {
