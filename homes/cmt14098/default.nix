@@ -26,13 +26,6 @@
     ../../modules/hm/neovim
   ];
 
-  nixpkgs.config.allowUnfreePredicate =
-    pkg:
-    builtins.elem (lib.getName pkg) [
-      "claude-code"
-      "antigravity-cli"
-    ];
-
   home.packages = [ pkgs.hello ];
   home.backupFileExtension = "backup";
 
