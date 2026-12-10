@@ -26,6 +26,7 @@
     ../../modules/hm/coding-agent
     ../../modules/hm/zoxide
     ../../modules/hm/python
+    ../../modules/hm/latex
   ];
 
   home.packages = [
