@@ -21,6 +21,7 @@
 
   imports = [
     ../../modules/hm/git
+    ../../modules/hm/zsh
   ];
 
   nixpkgs.config.allowUnfreePredicate =
@@ -31,6 +32,7 @@
     ];
 
   home.packages = [ pkgs.hello ];
+  home.backupFileExtension = "backup";
 
   home.sessionPath = [ "${config.home.homeDirectory}/.nix-profile/bin" ];
 
