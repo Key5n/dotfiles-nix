@@ -24,6 +24,8 @@
     ../../modules/hm/zsh
     ../../modules/hm/starship
     ../../modules/hm/coding-agent
+    ../../modules/hm/zoxide
+    ../../modules/hm/python
   ];
 
   home.packages = [
