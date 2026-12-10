@@ -23,7 +23,7 @@
     ../../modules/hm/git
     ../../modules/hm/zsh
     ../../modules/hm/starship
-    ../../modules/hm/neovim
+    ../../modules/hm/coding-agent
   ];
 
   home.packages = [
