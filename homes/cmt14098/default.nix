@@ -23,6 +23,7 @@
     ../../modules/hm/git
     ../../modules/hm/zsh
     ../../modules/hm/starship
+    ../../modules/hm/neovim
   ];
 
   nixpkgs.config.allowUnfreePredicate =
