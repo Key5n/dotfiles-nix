@@ -14,7 +14,6 @@
     ../../direnv
     ../../git
     ../../haskell
-    ../../julia
     ../../latex
     ../../neovim
     ../../node

@@ -1,6 +1,5 @@
 {
   pkgs,
-  lib,
   config,
   ...
 }:
@@ -68,10 +67,4 @@ in
     bottom
     fd
   ];
-
-  home.activation.installJuliaLanguageServer = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    ${pkgs.julia-bin}/bin/julia --project=~/.julia/environments/nvim-lspconfig  \
-      -e 'using Pkg; Pkg.add("LanguageServer")';
-      # Pkg.add("SymbolServer") is maybe necessary
-  '';
 }

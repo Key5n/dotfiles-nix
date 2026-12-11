@@ -60,7 +60,6 @@ return {
       "bashls", -- bash
       "clangd", -- c/c++
       "dockerls", -- dockerfile
-      "julials", --julia
       "texlab", -- latex
     },
     -- customize language server configuration passed to `vim.lsp.config`
