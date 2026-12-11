@@ -20,15 +20,7 @@
   home.stateVersion = "26.11"; # Please read the comment before changing.
 
   imports = [
-    ../../modules/hm/git
-    ../../modules/hm/zsh
-    ../../modules/hm/starship
-    ../../modules/hm/coding-agent
-    ../../modules/hm/zoxide
-    ../../modules/hm/python
-    ../../modules/hm/latex
-    ../../modules/hm/zellij
-    ../../modules/hm/neovim
+    ../../modules/hm/pack/tui
   ];
 
   home.packages = [
