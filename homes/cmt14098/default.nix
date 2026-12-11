@@ -32,6 +32,10 @@
 
   home.sessionPath = [ "${config.home.homeDirectory}/.nix-profile/bin" ];
 
+  xdg.configFile."nix/nix.conf".text = ''
+    extra-experimental-features = nix-command flakes
+  '';
+
   home.file.".profile" = {
     force = true;
     text = ''
