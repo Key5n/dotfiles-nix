@@ -60,4 +60,5 @@
   };
 
   programs.starship.settings = builtins.fromTOML (builtins.readFile ./starship.toml);
+  programs.zellij.settings.default_shell = lib.getExe config.programs.zsh.package;
 }
