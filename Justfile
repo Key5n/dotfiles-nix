@@ -30,10 +30,10 @@ ubuntu ubuntu_host="ubuntu-host":
   set -euo pipefail
   ubuntu_host={{quote(ubuntu_host)}}
   data_dir="$HOME/nix-custom"
-  store_dir="$data_dir/store"
+  store_dir="/home/cmt14098/nix-custom/store"
   mkdir -p "$data_dir"
 
-  export NIX_CONFIG="store = local?store=$store_dir&state=$data_dir/state&log=$data_dir/log
+  export NIX_CONFIG="store = local?store=$store_dir&real=$data_dir/store&state=$data_dir/state&log=$data_dir/log
   sandbox = true
   sandbox-fallback = false
   experimental-features = nix-command flakes"
@@ -45,18 +45,18 @@ ubuntu ubuntu_host="ubuntu-host":
   nix copy --to "file://$cache_dir?store=$store_dir" "$generation"
 
   ssh "$ubuntu_host" 'mkdir -p "$HOME/nix-custom"'
-  scp -r "$cache_dir" "$ubuntu_host:$data_dir/"
-  ssh "$ubuntu_host" sh -s -- "$generation" "$cache_dir" <<'EOF'
+  scp -r "$cache_dir" "$ubuntu_host:nix-custom/"
+  ssh "$ubuntu_host" sh -s -- "$generation" "${cache_dir##*/}" <<'EOF'
   set -eu
   data_dir="$HOME/nix-custom"
   export PATH="$HOME/opt/nix-2.35.6:$PATH"
   export NIX_CONFIG="store = local?store=$data_dir/store&state=$data_dir/state&log=$data_dir/log
   sandbox = false
   experimental-features = nix-command flakes"
-  nix copy --from "file://$2?store=$data_dir/store" --no-check-sigs "$1"
+  nix copy --from "file://$data_dir/$2?store=$data_dir/store" --no-check-sigs "$1"
   "$1/activate"
   EOF
-  printf 'You can delete the temporary cache on both machines at %s\n' "$cache_dir"
+  printf 'Temporary caches: %s and %s:nix-custom/%s\n' "$cache_dir" "$ubuntu_host" "${cache_dir##*/}"
 
 test:
   sudo nixos-rebuild test --flake ~/dotfiles-nix#nixos-desktop

@@ -1,7 +1,7 @@
 # Home Manager on Ubuntu 24.04
 
 Build on `nixos-lab` and import the generation on Ubuntu as `cmt14098`.
-Both machines must be x86-64 Linux and the account must have
+Both machines must be x86-64 Linux. The Ubuntu account must have
 `/home/cmt14098` as its home directory. The absolute store path
 `/home/cmt14098/nix-custom/store` is embedded in the built programs, which
 run directly on Ubuntu without sudo, user namespaces, or PRoot. The first lab
@@ -37,7 +37,7 @@ binary and the command names Home Manager uses during activation.
 ## 2. Build, push, and activate from nixos-lab
 
 Apply the lab account configuration with `just lab` as the lab administrator.
-On `nixos-lab`, add this entry to `~/.ssh/config` for the `cmt14098` account.
+On `nixos-lab`, add this entry to `~/.ssh/config` for your build account, such as `key5n`.
 Replace `192.0.2.10` with the Ubuntu machine's IP address or DNS name.
 
 ```sshconfig
@@ -47,13 +47,15 @@ Host ubuntu-host
 ```
 
 Check the alias with `ssh ubuntu-host`. Then run this from the checkout on
-`nixos-lab` as `cmt14098`.
+`nixos-lab` as your build account.
 
 ```sh
 just ubuntu
 ```
 
-The recipe builds the generation, transfers its closure over SSH, and imports
+The recipe writes the local build to `~/nix-custom/store` with
+`/home/cmt14098/nix-custom/store` as the store path embedded in the packages.
+It transfers the generation's closure over SSH and imports
 and activates it on Ubuntu using the user-owned store. Use
 `just ubuntu another-alias` to select a different SSH destination. Only import
 a cache you built and transferred yourself because this import skips Nix
