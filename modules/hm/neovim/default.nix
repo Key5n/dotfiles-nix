@@ -21,6 +21,8 @@ in
 
     sideloadInitLua = true;
 
+    extraPackages = [ pkgs.stdenv.cc ];
+
     withRuby = false;
     withPython3 = false;
   };
