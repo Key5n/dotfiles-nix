@@ -32,6 +32,11 @@
 
   home.sessionPath = [ "${config.home.homeDirectory}/.nix-profile/bin" ];
 
+  home.sessionVariables.LD_LIBRARY_PATH = lib.makeLibraryPath [
+    pkgs.stdenv.cc.cc.lib
+    pkgs.zlib
+  ];
+
   xdg.configFile."nix/nix.conf".text =
     let
       dataDir = "${config.home.homeDirectory}/nix-custom";
