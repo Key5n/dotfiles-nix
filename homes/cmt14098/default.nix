@@ -28,6 +28,8 @@
     pkgs.just
   ];
 
+  home.file.".terminfo".source = "${pkgs.kitty.terminfo}/share/terminfo";
+
   home.backupFileExtension = "backup";
 
   home.sessionPath = [ "${config.home.homeDirectory}/.nix-profile/bin" ];
