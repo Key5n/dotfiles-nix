@@ -39,16 +39,6 @@
     pkgs.zlib
   ];
 
-  xdg.configFile."nix/nix.conf".text =
-    let
-      dataDir = "${config.home.homeDirectory}/nix-custom";
-    in
-    ''
-      store = local?store=${dataDir}/store&state=${dataDir}/state&log=${dataDir}/log
-      sandbox = false
-      extra-experimental-features = nix-command flakes
-    '';
-
   home.file.".profile" = {
     force = true;
     text = ''
