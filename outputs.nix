@@ -135,7 +135,10 @@ in
   });
 
   homeConfigurations.cmt14098 = home-manager-cmt14098.lib.homeManagerConfiguration {
-    pkgs = nixpkgs-cmt14098.legacyPackages.x86_64-linux;
+    pkgs = import nixpkgs-cmt14098 {
+      system = "x86_64-linux";
+      config.allowUnfreePredicate = pkg: nixpkgs-cmt14098.lib.getName pkg == "corefonts";
+    };
     modules = [
       ./homes/cmt14098/default.nix
       ({ config, ... }: {

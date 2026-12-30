@@ -26,7 +26,19 @@
   home.packages = [
     pkgs.hello
     pkgs.just
+    pkgs.curl
+    pkgs.unzip
+    (lib.hiPrio pkgs.python313)
+    pkgs.python313Packages.kaggle
+    pkgs.gcx
+    pkgs.pkg-config
+    pkgs.cairo
+    pkgs.ffmpeg
+    pkgs.fontconfig
+    pkgs.corefonts
   ];
+
+  fonts.fontconfig.enable = true;
 
   home.file.".terminfo".source = "${pkgs.kitty.terminfo}/share/terminfo";
 
@@ -37,6 +49,13 @@
   home.sessionVariables.LD_LIBRARY_PATH = lib.makeLibraryPath [
     pkgs.stdenv.cc.cc.lib
     pkgs.zlib
+    pkgs.openssl
+    pkgs.libffi
+  ];
+
+  home.sessionVariables.PKG_CONFIG_PATH = lib.makeSearchPath "lib/pkgconfig" [
+    pkgs.cairo.dev
+    pkgs.fontconfig.dev
   ];
 
   home.file.".profile" = {
