@@ -37,6 +37,9 @@ in
     fi
     mkdir -p "${config.home.homeDirectory}/.codex"
     cat > "$codex_config" <<'EOF'
+    approval_policy = "on-request"
+    approvals_reviewer = "auto_review"
+
     [features]
     hooks = true
 
